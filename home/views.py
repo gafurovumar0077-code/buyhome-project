@@ -9,13 +9,21 @@ from rest_framework import generics
 
 class CrateCategoryAPIView(generics.CreateAPIView):
     serializer_class = CategorySerializer
-    object = Category.objects.all()
+
 class UpdateCategoryAPIView(generics.UpdateAPIView):
     serializer_class = CategorySerializer
-    object = Category.objects.all()
+    queryset = Category.objects.all()
 class ShowCategoryAPIView(generics.ListAPIView):
     serializer_class = CategorySerializer
-    object = Category.objects.all()
+    queryset = Category.objects.all()
 class DeleteCategoryAPIView(generics.DestroyAPIView):
     serializer_class = CategorySerializer
-    object = Category.objects.all()
+    queryset = Category.objects.all()
+
+
+class PropertyAPIView(viewsets.ModelViewSet):
+    serializer_class = PropertySerializer
+    queryset = Property.objects.all()
+
+
+
